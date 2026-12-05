@@ -1,13 +1,13 @@
-// Crops and converts the client's source images (../site) into web-ready assets in public/img.
+// Crops and converts the client's logo (web/brand/logo-source.jpg) into web-ready assets in public/img.
 import sharp from 'sharp';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const src = (f) => path.resolve(root, '../../site', f);
+const src = (f) => path.resolve(root, '../brand', f);
 const out = (f) => path.resolve(root, '../public/img', f);
 
-const LOGO = src('IMG-20261121-WA0003.jpg');
+const LOGO = src('logo-source.jpg');
 
 // White -> transparent ("colour to alpha"), optional recolour of the dark navy parts.
 async function toTransparent(input, region, file, { invertDark = false } = {}) {
@@ -27,6 +27,15 @@ async function toTransparent(input, region, file, { invertDark = false } = {}) {
 
 const mark = { left: 155, top: 415, width: 230, height: 260 };
 await toTransparent(LOGO, mark, 'mark.png');
+
+// The full lockup: the mark, NETech and ENGINEERING. A white copy is for the navy ground.
+const lockup = { left: 155, top: 415, width: 775, height: 260 };
+await toTransparent(LOGO, lockup, 'logo.png');
+await toTransparent(LOGO, lockup, 'logo-white.png', { invertDark: true });
+for (const f of ['logo.png', 'logo-white.png']) {
+  const buf = await sharp(out(f)).trim().toBuffer();
+  await sharp(buf).resize({ height: 120 }).png({ compressionLevel: 9 }).toFile(out(f));
+}
 
 // Favicon / touch icon from the mark.
 await sharp(out('mark.png')).resize(180, 180, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } })

@@ -1,6 +1,6 @@
 // Builds WebP sizes (and the hero's 4:5 phone crop) for the stand-in photographs listed in
 // .taste-skill/found.json, from the Wikimedia Commons originals. ffmpeg is not installed here,
-// so this stands in for photos.mjs's WebP step. Usage: node scripts/photos-webp.mjs
+// so this stands in for photos.mjs's WebP step. Usage: node scripts/photos-webp.mjs [id ...]
 import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,10 +10,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'public/assets/img');
 const found = JSON.parse(fs.readFileSync(path.join(root, '.taste-skill/found.json'), 'utf8')).photos;
 const HERO = 'f106015706';
-const IDS = ['f106015706', 'f73321971', 'f127785321', 'f9959071', 'f133642380', 'f41615288', 'f21127633', 'f51280784', 'f141113655'];
+const IDS = ['f106015706', 'f73321971', 'f127785321', 'f9959071', 'f133642380', 'f41615288', 'f21127633', 'f51280784', 'f141113655', 'f22689161'];
+const ONLY = process.argv.slice(2);
 const CAP = { hero: 400 * 1024, other: 250 * 1024 };
 
-for (const id of IDS) {
+for (const id of IDS.filter((x) => !ONLY.length || ONLY.includes(x))) {
   const p = found.find((x) => x.id === id);
   const name = decodeURIComponent(p.url.split('/').pop());
   const want = id === HERO ? 2880 : 1920;

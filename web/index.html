@@ -46,9 +46,14 @@
 <!-- page CSS: the three photographs of the scale row share one ratio -->
 <style>
   #about .frame--photo { aspect-ratio: 1 / 1; }
+  .nav__logo img.nav__lockup { height: 44px; }
+  .footer .nav__logo img.nav__lockup { height: 52px; }
+  @media (max-width: 639px) { .nav__logo img.nav__lockup { height: 34px; } }
+  :is(.section-head, .mo-pc__text, .section-head--split) h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: var(--s-4); border-radius: 2px; background: var(--accent); }
   @media (max-width: 639px) {
     main > #approach[data-moment]:not(.is-live) { min-height: 200vh; min-height: 200lvh; }
-    #approach:not(.is-live) .mo-pc__visual > img { aspect-ratio: 1 / 1; max-height: none; }
+    #approach:not(.is-live) .mo-pc__visual > img { aspect-ratio: 3 / 2; max-height: none; }
+    #about .frame--photo { aspect-ratio: 20 / 19; }
   }
   @media (min-width: 640px) and (max-width: 1023px) { .hero--photo { --photo: min(60svh, 90vw); } }
   @media (min-width: 640px) and (max-width: 1023px) {
@@ -73,7 +78,7 @@
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="/img/mark.png" alt="" width="230" height="260">NETech Engineering</a>
+    <a class="nav__logo" href="#top"><img class="nav__lockup" src="/img/logo.png" alt="NETech Engineering" width="379" height="120"></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#services">Services</a></div>
       <div class="nav__item"><a class="nav__link" href="#approach">Approach</a></div>
@@ -130,24 +135,29 @@
     </div>
   </section>
 
-  <section class="section" id="approach" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="approach-h">
+  <section class="section ground-inverse" id="approach" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="approach-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="approach-h">Our design process in 3 stages</h2>
+        <h2 id="approach-h">Our engineering approach</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Site and feasibility study</h3>
-            <p>We check the roof or the land, and what it can carry, before a single layout is drawn.</p>
-            <figure class="mo-pc__visual"><img src="/assets/img/photo-f127785321-1280.webp" srcset="/assets/img/photo-f127785321-640.webp 640w, /assets/img/photo-f127785321-960.webp 960w, /assets/img/photo-f127785321-1280.webp 1280w, /assets/img/photo-f127785321-1600.webp 1600w" sizes="(max-width: 639px) 180vw, (max-width: 1023px) 100vw, 50vw" alt="A large solar park seen from above, beside a town and its roads" width="1280" height="856" loading="lazy" decoding="async" data-source="stand-in" data-subject="solar park from above"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Electrical and structural design</h3>
-            <p>Electrical and structural design, module layouts and optimization, worked out with your EPC team.</p>
+            <h3>Engineering accuracy</h3>
+            <p>Data-driven designs that follow the standards, checked before they reach your team.</p>
             <figure class="mo-pc__visual"><img src="/assets/img/photo-f9959071-1280.webp" srcset="/assets/img/photo-f9959071-640.webp 640w, /assets/img/photo-f9959071-960.webp 960w, /assets/img/photo-f9959071-1280.webp 1280w, /assets/img/photo-f9959071-1600.webp 1600w" sizes="(max-width: 639px) 180vw, (max-width: 1023px) 100vw, 50vw" alt="A row of solar panels on steel legs in a green meadow" width="1280" height="720" loading="lazy" decoding="async" data-source="stand-in" data-subject="mounting structure"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>IFC drawings and site support</h3>
-            <p>IFC drawings and the BOQ go to your team, and we answer the site's questions during the build.</p>
+            <h3>Optimized design</h3>
+            <p>Practical, efficient layouts and structures that are simple to build on site.</p>
+            <figure class="mo-pc__visual"><img src="/assets/img/photo-f127785321-1280.webp" srcset="/assets/img/photo-f127785321-640.webp 640w, /assets/img/photo-f127785321-960.webp 960w, /assets/img/photo-f127785321-1280.webp 1280w, /assets/img/photo-f127785321-1600.webp 1600w" sizes="(max-width: 639px) 180vw, (max-width: 1023px) 100vw, 50vw" alt="A large solar park seen from above, beside a town and its roads" width="1280" height="856" loading="lazy" decoding="async" data-source="stand-in" data-subject="solar park from above"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Collaborative support</h3>
+            <p>We work closely with EPCs and project teams, from the first study to the build.</p>
+            <figure class="mo-pc__visual"><img src="/assets/img/photo-f22689161-1280.webp" srcset="/assets/img/photo-f22689161-640.webp 640w, /assets/img/photo-f22689161-960.webp 960w, /assets/img/photo-f22689161-1280.webp 1280w, /assets/img/photo-f22689161-1600.webp 1600w" sizes="(max-width: 639px) 180vw, (max-width: 1023px) 100vw, 50vw" alt="An engineer and a project manager in hard hats reading installation plans beside rooftop solar panels" width="1280" height="851" loading="lazy" decoding="async" data-source="stand-in" data-subject="engineers reviewing plans"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Scalable solutions</h3>
+            <p>The same care on a house roof as on a utility-scale plant.</p>
             <figure class="mo-pc__visual"><img src="/assets/img/photo-f133642380-1280.webp" srcset="/assets/img/photo-f133642380-640.webp 640w, /assets/img/photo-f133642380-960.webp 960w, /assets/img/photo-f133642380-1280.webp 1280w, /assets/img/photo-f133642380-1600.webp 1600w" sizes="(max-width: 639px) 180vw, (max-width: 1023px) 100vw, 50vw" alt="Installers in high-visibility vests among rows of new steel mounting frames" width="1280" height="850" loading="lazy" decoding="async" data-source="stand-in" data-subject="mounting frames under construction"></figure>
           </li>
         </ol>
@@ -159,11 +169,12 @@
   <section class="section" id="about" style="--hm: 2" aria-labelledby="about-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="about-h">About NETech Engineering. <span class="muted">Engineering beyond boundaries.</span></h2>
+        <h2 id="about-h">About NETech Engineering. <span class="muted">Rooftop to utility scale.</span></h2>
       </div>
       <div class="grid grid--top">
-        <p class="span-6">NETech Engineering is a solar engineering consultancy. We design for rooftop, commercial, industrial and utility-scale projects.</p>
-        <p class="span-6 start-7">We give solar EPCs, developers and project owners the technical, structural, electrical and design documents that make a plant ready to build.</p>
+        <p class="span-4">NETech Engineering is a solar engineering consultancy. We design for rooftop, commercial, industrial and utility-scale projects.</p>
+        <p class="span-4">We give solar EPCs, developers and project owners the technical, structural, electrical and design documents that make a plant ready to build.</p>
+        <p class="span-4">Our goal is to deliver reliable, practical and high-quality solar designs that help build a cleaner and greener future.</p>
       </div>
       <div class="grid about__photos" style="margin-top: var(--s-7)">
         <div class="frame frame--photo span-4">
@@ -184,7 +195,7 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Send us your project on WhatsApp</h2><p class="t-lead">Site details, drawings or a question: write to +91 99244 76979.</p></div>
+        <div><h2 id="close-h">Send us your project on WhatsApp</h2><p class="t-lead">Let's power a sustainable tomorrow together. Send site details, drawings or a question to +91 99244 76979.</p></div>
         <a class="btn btn--primary" href="https://wa.me/919924476979?text=Hi%20NETech%20Engineering%2C%20I%27d%20like%20to%20discuss%20a%20solar%20project.%20Site%20details%3A" target="_blank" rel="noopener">Send a WhatsApp message<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media"><img src="/assets/img/photo-f141113655-1600.webp" srcset="/assets/img/photo-f141113655-960.webp 960w, /assets/img/photo-f141113655-1280.webp 1280w, /assets/img/photo-f141113655-1600.webp 1600w" sizes="100vw" alt="Chamomile flowers in front of a row of solar panels on a summer day" width="1600" height="1246" style="--pos: 50% 70%" loading="lazy" decoding="async" data-source="stand-in" data-subject="solar plant in a meadow"></div>
@@ -192,10 +203,10 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img src="/img/mark.png" alt="" width="230" height="260">NETech Engineering</a>
-          <p class="footer__lede">Solar design and engineering for EPCs and developers.</p>
+          <a class="nav__logo" href="#top"><img class="nav__lockup" src="/img/logo.png" alt="NETech Engineering" width="379" height="120"></a>
+          <p class="footer__lede">Engineering beyond boundaries.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Services</h3><ul><li><a href="#services">All eight services</a></li><li><a href="#approach">Design process</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Services</h3><ul><li><a href="#services">All eight services</a></li><li><a href="#approach">Our approach</a></li></ul></div>
         <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">Who we are</a></li><li><a href="#about">Project sizes</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://www.instagram.com/netechengineering/" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:engineeringnetech@gmail.com">Email</a></li></ul></div>
       </div>
