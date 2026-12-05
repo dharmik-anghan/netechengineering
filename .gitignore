@@ -1,0 +1,21 @@
+# Agent skills and their lock file
+.agents/
+skills-lock.json
+.claude/
+
+# Design-skill checker state (gate builds, Chrome profile, reports)
+.taste-skill/
+
+# Dependencies and builds
+node_modules/
+dist/
+
+# OS and editor files
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Local env files
+.env
+.env.*
