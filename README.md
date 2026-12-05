@@ -12,7 +12,9 @@ npm run build     # production build into web/dist/
 npm run preview   # serve the build locally
 ```
 
-Deploy the contents of `web/dist/` to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages).
+Only the built output works as a website. Don't serve the `web/` folder itself: the page expects `public/` to be at the site root, and only the build puts it there.
+
+**Netlify:** set the base directory to `web`. `web/netlify.toml` then tells Netlify to run `npm run build` and publish `dist`. For any other static host, upload the contents of `web/dist/`.
 
 ## Where things are
 

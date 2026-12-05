@@ -1,0 +1,8 @@
+# Netlify builds the site with Vite and serves the output folder.
+# With "Base directory" set to web, these paths are relative to web/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
